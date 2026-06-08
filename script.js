@@ -9,10 +9,6 @@ function fibs(n) {
   return result;
 }
 
-console.log(fibs(8)); // [0, 1, 1, 2, 3, 5, 8, 13]
-
-// 2
-
 function fibsRec(n) {
   if (n <= 0) return [];
   if (n === 1) return [0];
@@ -23,7 +19,14 @@ function fibsRec(n) {
   return arr;
 }
 
-console.log(fibsRec(8)); // [0, 1, 1, 2, 3, 5, 8, 13]
+// Test both versions
+const testCases = [0, 1, 2, 8, 15, 20];
 
-
-
+console.log("n | Iterative | Recursive");
+console.log("---|-------------------|-------------------");
+testCases.forEach(n => {
+  const iter = JSON.stringify(fibs(n));
+  const rec = JSON.stringify(fibsRec(n));
+  const match = iter === rec? "✓" : "✗";
+  console.log(`${n.toString().padEnd(2)} | ${iter.padEnd(17)} | ${rec} ${match}`);
+});
